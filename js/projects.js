@@ -21,6 +21,8 @@
 window.PROJECTS = [
   {
     id: "oakline",
+    skills: ["Lead intake","Custom CRM fields","Contact management","Sales pipeline configuration","Conditional workflow logic","Lead qualification","Automated opportunity routing","Duplicate prevention","Exception handling","Workflow testing","Troubleshooting"],
+    embeds: [{ label: "Case study", src: "https://drive.google.com/file/d/1vxrKIr1wqrLGc55HX-FUrs91gQ9p7YfX/preview" }],
     featured: true,
     stamp: "Fictional data",
     margin: "Test the failure paths, not just the happy one.",
@@ -52,6 +54,8 @@ window.PROJECTS = [
   },
   {
     id: "ecom-control",
+    skills: ["E-commerce operations","Data organization","Operational reporting","Spreadsheet management","Inventory and order tracking","Business performance monitoring","Dashboard development","Process visibility"],
+    embeds: [{ label: "Spreadsheet", src: "https://docs.google.com/spreadsheets/d/1-7vmL4Oszza0UdtR2TLxIlWEWvWXsRJMq4jj-T0CFB4/preview" }],
     type: "Portfolio project",
     cats: ["ops"],
     title: "E-commerce Operations Control Center",
@@ -70,6 +74,8 @@ window.PROJECTS = [
   },
   {
     id: "greenaxis",
+    skills: ["Administrative management","Workflow coordination","Task tracking","Operational documentation","Reporting","Process organization","Accountability and deadline management"],
+    embeds: [{ label: "Spreadsheet", src: "https://docs.google.com/spreadsheets/d/1SYCM_exF-We3dLR6ql4Oky4aXHipGcwaAVn_unMTmWU/preview" }],
     stamp: "Sample data",
     margin: "Added a data dictionary so a new person can pick it up.",
     type: "Portfolio project",
@@ -99,6 +105,8 @@ window.PROJECTS = [
   },
   {
     id: "calendar",
+    skills: ["Executive scheduling","Calendar management","Time management","Meeting coordination","Priority management","Administrative organization"],
+    embeds: [{ label: "Case study", src: "https://drive.google.com/file/d/1MXn6av3oXg6U58Sh6IbIuktOK3PDnemy/preview" }, { label: "Spreadsheet", src: "https://docs.google.com/spreadsheets/d/1DqUoPTL5X2r7DQAqisAEV0PguprMk51yEvKPr4vHFjQ/preview" }],
     stamp: "Illustrative",
     margin: "Priority first, then prep.",
     type: "Work sample",
@@ -124,6 +132,8 @@ window.PROJECTS = [
   },
   {
     id: "trello",
+    skills: ["Project management","Task assignment","Deadline monitoring","Workflow organization","Team coordination","Progress tracking","Operational planning"],
+    embeds: [{ label: "Project file", src: "https://drive.google.com/file/d/1u5cd6_QceRcN4pJlQNPUGgRjt6wtHWtc/preview" }],
     type: "Portfolio project",
     cats: ["ops"],
     title: "Project Management & Workflow Coordination",
@@ -142,6 +152,7 @@ window.PROJECTS = [
   },
   {
     id: "hr-leads",
+    skills: ["B2B lead generation","Prospect research","Company research","CRM organization","Lead categorization","Business development support","Research documentation"],
     type: "Portfolio project",
     cats: ["biz"],
     title: "HR Software Lead Generation & CRM",
@@ -160,6 +171,8 @@ window.PROJECTS = [
   },
   {
     id: "outreach",
+    skills: ["Personalized outreach","Professional email writing","Partnership communications","Business development","Relationship management","Brand communication"],
+    embeds: [{ label: "Writing sample", src: "assets/docs/Paula-Florentino-Outreach-Writing-Sample.pdf" }],
     stamp: "Illustrative",
     margin: "One clear ask. An easy way to say no.",
     type: "Writing sample",
@@ -181,6 +194,8 @@ window.PROJECTS = [
   },
   {
     id: "newsletter",
+    skills: ["Newsletter writing","Copywriting","Content development","Editorial communication","Audience-focused messaging","Proofreading"],
+    embeds: [{ label: "Writing sample", src: "https://drive.google.com/file/d/1NGMSJALaz7BQwCH3ximpea7S18QqyPcl/preview" }],
     type: "Writing sample",
     cats: ["content"],
     title: "Newsletter Writing",
@@ -199,6 +214,7 @@ window.PROJECTS = [
   },
   {
     id: "pr-research",
+    skills: ["Publicist research","Agency research","Contact discovery","Source verification","Research documentation","Contact database management","PR outreach preparation"],
     stamp: "Not published",
     margin: "Every contact traced to a source.",
     type: "Research project",
@@ -235,3 +251,4 @@ window.PROJECTS = [
     ]
   }
 ];
+

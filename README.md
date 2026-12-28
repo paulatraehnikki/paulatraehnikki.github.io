@@ -7,10 +7,18 @@ Plain HTML, CSS and JavaScript. There is no build step, no framework and nothing
 ## Structure
 
 ```
-index.html          the page (text, sections, metadata)
+index.html          Home (cover, selected works)
+works.html          all case files with filters
+project.html        one template for every case file (reads ?id=... from projects.js)
+about.html          the SBAR note, roles I'm open to, education
+career.html         roles and education
+toolbox.html        tools
+contact.html        email and links
+intake-desk.html    simulated lead-routing demo
+next-issue.html     Alder & Co. (in development): plan and status
 css/styles.css      all styling; colors are at the top in :root
 js/projects.js      the case files (edit this to add projects)
-js/main.js          renders the case files, filters, image viewer, simulated demo
+js/main.js          header, footer, cards, project page, demo
 assets/cv/          the CV PDF
 assets/img/         project screenshots, one folder per project
 assets/docs/        PDFs hosted on the site
@@ -31,8 +39,11 @@ Then open http://127.0.0.1:8765/ in a browser. Press Ctrl+C in PowerShell to sto
 
 1. Put screenshots in `assets/img/<project-id>/` (PNG or JPG, under about 400 KB each).
 2. Open `js/projects.js`, copy an existing block, paste it where you want it to appear, and change the text.
-3. Use `type: "In development"` style wording only on the "Next issue" section in `index.html`; finished work goes in `projects.js`.
-4. Preview, then publish (below).
+3. The project gets its own page automatically (`project.html?id=<id>`), and appears on the Works page. No other file needs editing.
+4. Unfinished work goes on `next-issue.html`, not in `projects.js`.
+5. Preview, then publish (below).
+
+Embedded previews (`embeds`) only work if the Google Drive or Sheets file is shared as "Anyone with the link can view". Test each one in a private window.
 
 Rules I follow: say whether it is a portfolio project, work sample or writing sample; mark fictional data; never claim results that were not measured.
 

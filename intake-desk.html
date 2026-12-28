@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The intake desk (simulated) · Paula Florentino</title>
+  <meta name="description" content="A small simulation of the lead intake and routing rules from the Oakline CRM project. Simulated data, nothing is stored.">
+  <meta name="author" content="Paula Florentino">
+  <link rel="canonical" href="https://paulatraehnikki.github.io/intake-desk.html">
+  <meta name="theme-color" content="#8E3B52">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Paula Florentino">
+  <meta property="og:title" content="The intake desk (simulated) · Paula Florentino">
+  <meta property="og:description" content="A small simulation of the lead intake and routing rules from the Oakline CRM project. Simulated data, nothing is stored.">
+  <meta property="og:url" content="https://paulatraehnikki.github.io/intake-desk.html">
+  <meta property="og:image" content="https://paulatraehnikki.github.io/assets/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=DM+Mono:wght@400;500&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400;1,9..144,600&family=Caveat:wght@500;700&display=swap">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body data-page="intake">
+  <a class="skip" href="#main">Skip to content</a>
+  <div id="site-header"><noscript><p class="wrap"><a href="index.html">Home</a> · <a href="works.html">Works</a> · <a href="about.html">About</a> · <a href="contact.html">Contact</a></p></noscript></div>
+  <main id="main">
+    <section class="wrap page-head" aria-labelledby="t">
+      <p class="mast">Try it <span aria-hidden="true">·</span> Simulated</p>
+      <h1 id="t">The intake desk</h1>
+      <p class="lede">This applies the same kinds of rules as my Oakline project to a sample inquiry. Fill in the form and see where it would be routed.</p>
+      <p class="sim-note"><strong>Simulated.</strong> It runs only in your browser. Nothing you type is sent or stored. The rules are a simplified copy of my Oakline logic, not the live GoHighLevel workflow. See the real one in the <a href="project.html?id=oakline">Oakline case file</a>.</p>
+    </section>
+    <section class="wrap" aria-label="Demo">
+      <div class="demo">
+        <form id="demo-form" class="demo__form" novalidate>
+          <div class="field">
+            <label for="d-name">Name</label>
+            <input id="d-name" name="name" type="text" autocomplete="off" placeholder="Sample Person">
+          </div>
+          <div class="field field--wide">
+            <label for="d-email">Email</label>
+            <input id="d-email" name="email" type="email" autocomplete="off" placeholder="sample@example.com" aria-describedby="d-email-help d-email-err">
+            <small id="d-email-help">To see duplicate prevention, use <code>jordan.ellis@example.com</code>.</small>
+            <small id="d-email-err" class="err" role="alert"></small>
+          </div>
+          <div class="field">
+            <label for="d-area">Property location</label>
+            <select id="d-area" name="area"><option value="in">Inside the service area</option><option value="out">Outside the service area</option></select>
+          </div>
+          <div class="field">
+            <label for="d-own">Property ownership</label>
+            <select id="d-own" name="own"><option value="owner">Homeowner</option><option value="renter">Renter</option></select>
+          </div>
+          <div class="field">
+            <label for="d-type">Renovation type</label>
+            <select id="d-type" name="type"><option value="kitchen">Kitchen</option><option value="bath">Bathroom</option><option value="other">Other</option></select>
+          </div>
+          <div class="field">
+            <label for="d-budget">Estimated budget</label>
+            <select id="d-budget" name="budget"><option value="high">$25,001 to $50,000</option><option value="low">Under $5,000</option></select>
+          </div>
+          <div class="field">
+            <label for="d-time">Project timeline</label>
+            <select id="d-time" name="time"><option value="soon">Within 30 days</option><option value="later">More than 6 months away</option></select>
+          </div>
+          <div class="field field--check">
+            <input id="d-fail" name="fail" type="checkbox">
+            <label for="d-fail">Simulate a failed opportunity lookup</label>
+          </div>
+          <button class="btn btn--solid" type="submit">Submit inquiry</button>
+        </form>
+        <div class="demo__out" aria-live="polite" aria-atomic="true">
+          <p class="stamp" aria-hidden="true">Simulated data</p>
+          <h2 id="demo-title" class="demo__title">Waiting for an inquiry</h2>
+          <ol id="demo-steps" class="steps"></ol>
+          <p id="demo-result" class="result"></p>
+        </div>
+      </div>
+    </section>
+  </main>
+  <div id="site-footer"></div>
+  <script src="js/projects.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
