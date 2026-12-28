@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://paulatraehnikki.github.io/sitemap.xml
