@@ -21,6 +21,9 @@
 window.PROJECTS = [
   {
     id: "oakline",
+    featured: true,
+    stamp: "Fictional data",
+    margin: "Test the failure paths, not just the happy one.",
     type: "Portfolio project",
     cats: ["crm"],
     title: "Oakline CRM & Automation System",
@@ -67,6 +70,8 @@ window.PROJECTS = [
   },
   {
     id: "greenaxis",
+    stamp: "Sample data",
+    margin: "Added a data dictionary so a new person can pick it up.",
     type: "Portfolio project",
     cats: ["ops"],
     title: "GreenAxis Administrative & Workflow Management",
@@ -94,6 +99,8 @@ window.PROJECTS = [
   },
   {
     id: "calendar",
+    stamp: "Illustrative",
+    margin: "Priority first, then prep.",
     type: "Work sample",
     cats: ["exec"],
     title: "Executive Calendar Management",
@@ -153,6 +160,8 @@ window.PROJECTS = [
   },
   {
     id: "outreach",
+    stamp: "Illustrative",
+    margin: "One clear ask. An easy way to say no.",
     type: "Writing sample",
     cats: ["biz", "content"],
     title: "Outreach & Partnership Communications",
@@ -190,6 +199,8 @@ window.PROJECTS = [
   },
   {
     id: "pr-research",
+    stamp: "Not published",
+    margin: "Every contact traced to a source.",
     type: "Research project",
     cats: ["biz"],
     title: "Public Relations & Contact Research",

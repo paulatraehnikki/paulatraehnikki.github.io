@@ -18,12 +18,36 @@
   function pad(n) { return (n < 10 ? "0" : "") + n; }
 
   function buildCard(p, i) {
-    var art = el("article", { "class": "file", "data-cats": p.cats.join(" "), id: "file-" + p.id });
-    art.appendChild(el("p", { "class": "file__no" }, "No. " + pad(i + 1)));
-    art.appendChild(el("p", { "class": "tag", "data-type": p.type }, p.type));
-    art.appendChild(el("h3", null, p.title));
-    art.appendChild(el("p", { "class": "file__kicker" }, p.kicker));
-    art.appendChild(el("p", { "class": "file__hook" }, p.hook));
+    var art = el("article", { "class": "file" + (p.featured ? " file--lead" : ""), "data-cats": p.cats.join(" "), id: "file-" + p.id });
+
+    if (p.stamp) art.appendChild(el("p", { "class": "file__stamp", "aria-hidden": "true" }, p.stamp));
+    if (p.margin) art.appendChild(el("p", { "class": "file__margin" }, p.margin));
+
+    var strip = el("dl", { "class": "chart" });
+    [["Chart", "No. " + pad(i + 1)], ["Type", p.type], ["Area", p.kicker.split(" · ")[0]], ["Platform", p.tools[0]]].forEach(function (c) {
+      var cell = el("div");
+      cell.appendChild(el("dt", null, c[0]));
+      cell.appendChild(el("dd", null, c[1]));
+      strip.appendChild(cell);
+    });
+    art.appendChild(strip);
+
+    var body = el("div", { "class": "file__body" });
+    var head = el("div", { "class": "file__head" });
+    if (p.featured) head.appendChild(el("p", { "class": "file__lead" }, "Cover story"));
+    head.appendChild(el("h3", null, p.title));
+    head.appendChild(el("p", { "class": "file__kicker" }, p.kicker));
+    head.appendChild(el("p", { "class": "file__hook" }, p.hook));
+    body.appendChild(head);
+
+    if (p.featured && p.images && p.images[1]) {
+      var im0 = p.images[1];
+      var big = el("button", { type: "button", "class": "file__preview", "aria-label": "View larger: " + im0.caption });
+      big.appendChild(el("img", { src: im0.src, alt: im0.alt, loading: "lazy" }));
+      big.addEventListener("click", function () { openLightbox(im0); });
+      body.appendChild(big);
+    }
+    art.appendChild(body);
 
     var tools = el("ul", { "class": "file__tools", "aria-label": "Tools" });
     p.tools.forEach(function (t) { tools.appendChild(el("li", null, t)); });
