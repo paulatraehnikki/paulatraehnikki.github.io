@@ -48,7 +48,7 @@
       '<a href="mailto:traehflorentino@gmail.com">traehflorentino@gmail.com</a>' +
       "<small>© 2026 Paula Florentino. Written and designed by me, built with AI-assisted development. Anything marked fictional or simulated uses made-up data.</small></div>" +
       '<div><h2>Pages</h2><ul><li><a href="index.html">Home</a></li><li><a href="works.html">Works</a></li><li><a href="intake-desk.html">Intake desk (demo)</a></li><li><a href="next-issue.html">Next issue</a></li><li><a href="about.html">About</a></li><li><a href="career.html">Career</a></li><li><a href="toolbox.html">Toolbox</a></li></ul></div>' +
-      '<div><h2>Elsewhere</h2><ul><li><a href="https://www.linkedin.com/in/paulaflorentino/" target="_blank" rel="noopener">LinkedIn</a></li><li><a href="https://github.com/paulatraehnikki" target="_blank" rel="noopener">GitHub</a></li><li><a href="https://paulaflorentino.my.canva.site/" target="_blank" rel="noopener">Canva portfolio</a></li><li><a href="assets/cv/Paula-Florentino-CV.pdf" target="_blank" rel="noopener">CV (PDF)</a></li></ul></div>' +
+      '<div><h2>Elsewhere</h2><ul><li><a href="https://www.linkedin.com/in/paulaflorentino/" target="_blank" rel="noopener">LinkedIn</a></li><li><a href="https://github.com/paulatraehnikki" target="_blank" rel="noopener">GitHub</a></li><li><a href="https://wa.me/639477677381" target="_blank" rel="noopener">WhatsApp</a></li><li><a href="https://t.me/+639560927572" target="_blank" rel="noopener">Telegram</a></li><li><a href="assets/cv/Paula-Florentino-CV.pdf" target="_blank" rel="noopener">CV (PDF)</a></li></ul></div>' +
       "</div></footer>";
   }
 
@@ -246,7 +246,10 @@
     if (p.links && p.links.length) {
       var lk = el("div", { "class": "pj__links" });
       p.links.forEach(function (l) {
-        lk.appendChild(el("a", { href: l.url, "class": "btn btn--sm" + (l.kind === "primary" ? " btn--solid" : ""), target: "_blank", rel: "noopener" }, l.label + " ↗"));
+        var ext = /^https?:/.test(l.url);
+        var at = { href: l.url, "class": "btn btn--sm" + (l.kind === "primary" ? " btn--solid" : "") };
+        if (ext) { at.target = "_blank"; at.rel = "noopener"; }
+        lk.appendChild(el("a", at, l.label + (ext ? " ↗" : "")));
       });
       right.appendChild(lk);
     }
@@ -302,66 +305,88 @@
   /* ---------- 4 · simulated intake demo ---------- */
   var form = document.getElementById("demo-form");
   if (form) {
-    var title = document.getElementById("demo-title");
-    var steps = document.getElementById("demo-steps");
-    var result = document.getElementById("demo-result");
-    var emailErr = document.getElementById("d-email-err");
+    var out = document.getElementById("demo-out");
+    var $ = function (id) { return document.getElementById(id); };
     var existing = ["jordan.ellis@example.com", "riley.james@example.com"];
-    var addStep = function (text, cls) {
-      var li = document.createElement("li");
-      if (cls) li.className = cls;
-      li.textContent = text;
-      steps.appendChild(li);
+
+    var show = function (r) {
+      out.className = "out out--" + r.cls;
+      $("demo-title").textContent = r.title;
+      $("demo-hint").hidden = true;
+      var badge = $("demo-badge");
+      badge.hidden = false;
+      badge.textContent = r.badge;
+      $("demo-result").textContent = r.result;
+      var ol = $("demo-steps");
+      ol.innerHTML = "";
+      r.steps.forEach(function (s) {
+        var li = document.createElement("li");
+        if (s[1]) li.className = s[1];
+        li.textContent = s[0];
+        ol.appendChild(li);
+      });
+      $("rec-stage").textContent = r.stage;
+      $("rec-new").textContent = r.created;
+      $("rec-reason").textContent = r.reason;
+      $("rec-note").textContent = r.note;
+      $("demo-detail").hidden = false;
+      out.scrollIntoView({ behavior: "smooth", block: "nearest" });
     };
+
     form.addEventListener("submit", function (e) {
       e.preventDefault();
       var f = form.elements;
       var email = f.email.value.trim().toLowerCase();
-      steps.innerHTML = ""; result.textContent = ""; emailErr.textContent = "";
+      var emailErr = $("d-email-err");
+      emailErr.textContent = "";
+      var steps = [];
 
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
         emailErr.textContent = "Enter an email address like sample@example.com.";
-        title.textContent = "Inquiry rejected at validation";
-        addStep("Form validation failed: the email address is missing or not valid.", "stop");
-        result.textContent = "Nothing was created. In a real system the form would ask the person to correct the field.";
         f.email.focus();
-        return;
+        return show({ cls: "bad", badge: "Rejected", title: "Stopped at validation",
+          result: "The email address is missing or not valid, so nothing was created.",
+          steps: [["Form validation failed: the email address is missing or not valid.", "stop"]],
+          stage: "None", created: "No", reason: "Invalid email", note: "None. The form would ask the person to correct the field." });
       }
-      title.textContent = "Processing inquiry";
-      addStep("Form submitted, contact record created.");
+      steps.push(["Form submitted, contact record created."]);
+
       if (existing.indexOf(email) > -1) {
-        addStep("Checked for an existing opportunity: one already exists for this email.", "warn");
-        addStep("Logged as a repeat inquiry on the existing record.");
-        title.textContent = "Duplicate prevented";
-        result.textContent = "No second opportunity was created. The new inquiry is noted on the existing record.";
-        return;
+        steps.push(["Checked for an existing opportunity: one already exists for this email.", "warn"]);
+        steps.push(["Logged as a repeat inquiry on the existing record."]);
+        return show({ cls: "dup", badge: "Duplicate", title: "Duplicate prevented",
+          result: "No second opportunity was created. The new inquiry is noted on the existing record.",
+          steps: steps, stage: "Unchanged (existing opportunity)", created: "No", reason: "Repeat inquiry", note: "Repeat inquiry logged" });
       }
-      addStep("Checked for an existing opportunity: none found.");
+      steps.push(["Checked for an existing opportunity: none found."]);
+
       if (f.fail.checked) {
-        addStep("Opportunity lookup failed after the creation step.", "stop");
-        addStep("Exception note added to the contact: manual investigation required before qualification can continue.", "warn");
-        title.textContent = "Exception handled";
-        result.textContent = "The workflow stopped and left a note, so the lead is not lost and nobody has to guess what happened.";
-        return;
+        steps.push(["Opportunity lookup failed after the creation step.", "stop"]);
+        steps.push(["Exception note added to the contact: manual investigation required before qualification can continue.", "warn"]);
+        return show({ cls: "exc", badge: "Exception", title: "Exception handled",
+          result: "The workflow stopped and left a note, so the lead is not lost and nobody has to guess what happened.",
+          steps: steps, stage: "Not set", created: "Unconfirmed", reason: "Opportunity lookup failed", note: "Automation exception: manual investigation required" });
       }
-      addStep("Opportunity created in the New Inquiry stage.");
+      steps.push(["Opportunity created in the New Inquiry stage."]);
+
       var review = function (stepText, why) {
-        addStep(stepText, "warn");
-        title.textContent = "Routed to Needs Review";
-        result.textContent = why;
+        steps.push([stepText, "warn"]);
+        return show({ cls: "review", badge: "Needs review", title: "Routed to Needs Review",
+          result: why, steps: steps, stage: "Needs Review", created: "Yes", reason: (function (t) { return t.charAt(0).toUpperCase() + t.slice(1); })(why.replace(/^Reason: /, "").split(".")[0]), note: "None" });
       };
       if (f.area.value === "out") return review("Service area check: outside the area.", "Reason: outside the service area. A person decides whether to decline or make an exception.");
-      addStep("Service area check: inside the area.");
+      steps.push(["Service area check: inside the area."]);
       if (f.own.value === "renter") return review("Ownership check: renter.", "Reason: ownership. Work on a rental usually needs the owner's approval.");
-      addStep("Ownership check: homeowner.");
+      steps.push(["Ownership check: homeowner."]);
       if (f.type.value === "other") return review("Scope check: renovation type is \"Other\".", "Reason: scope. Someone needs to clarify what the project is.");
-      addStep("Scope check: supported renovation type.");
+      steps.push(["Scope check: supported renovation type."]);
       if (f.budget.value === "low") return review("Budget check: below the minimum.", "Reason: budget. A person reviews whether a smaller job fits.");
-      addStep("Budget check: meets the minimum.");
+      steps.push(["Budget check: meets the minimum."]);
       if (f.time.value === "later") return review("Timeline check: too far out.", "Reason: timeline. Follow up closer to the start date.");
-      addStep("Timeline check: within the window.");
-      title.textContent = "Moved to Qualified";
-      result.textContent = "All checks passed. The opportunity moves to the Qualified stage for an estimate to be booked.";
+      steps.push(["Timeline check: within the window."]);
+      return show({ cls: "ok", badge: "Qualified", title: "Moved to Qualified",
+        result: "All checks passed. The opportunity moves to the Qualified stage so an estimate can be booked.",
+        steps: steps, stage: "Qualified", created: "Yes", reason: "Passed all checks", note: "None" });
     });
   }
 

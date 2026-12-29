@@ -54,17 +54,23 @@ window.PROJECTS = [
   },
   {
     id: "ecom-control",
+    stamp: "Sample data",
+    margin: "Starts with what needs action today.",
+    images: [
+      { src: "assets/img/ecom/01-ops-control-center.jpg", alt: "Bloom and Co. Ops Control Center dashboard showing active SKUs, stockout risk, open purchase orders, late shipments and a needs-action list", caption: "Dashboard" }
+    ],
+    note: "Fictional company (Bloom & Co.). The figures are sample data.",
     skills: ["E-commerce operations","Data organization","Operational reporting","Spreadsheet management","Inventory and order tracking","Business performance monitoring","Dashboard development","Process visibility"],
     embeds: [{ label: "Spreadsheet", src: "https://docs.google.com/spreadsheets/d/1-7vmL4Oszza0UdtR2TLxIlWEWvWXsRJMq4jj-T0CFB4/preview" }],
     type: "Portfolio project",
     cats: ["ops"],
     title: "E-commerce Operations Control Center",
     kicker: "Business operations · E-commerce · Google Sheets",
-    hook: "One workspace that brings inventory, orders and performance together so an e-commerce operation can see what is going on.",
+    hook: "A dashboard for a fictional e-commerce brand that shows stock risk, open purchase orders, late shipments and what needs action today.",
     tools: ["Google Sheets", "Formulas", "Dashboards"],
     sbar: {
       s: "In many small e-commerce operations the information exists, but it lives in separate tabs and separate people's heads. Nobody can answer a simple question like \"what needs attention today?\" without asking around.",
-      b: "An independent project in Google Sheets. It organizes e-commerce business information into one structured workspace covering inventory and order tracking, operational reporting and a dashboard for monitoring performance.",
+      b: "An independent project in Google Sheets for a fictional brand, Bloom & Co. The dashboard tracks active SKUs, stockout risk, items to reorder, overstock, open purchase orders, late shipments, open supplier claims, agency KPIs, overdue commitments and inventory value. Below it, a needs-action list gives each issue a severity, an owner, a due date and a plan. Other tabs cover products, sales, forecast, purchase orders and suppliers.",
       a: "It reflects the work I did at Venus Et Fleur, where I maintained product, inventory, customer and order records in Shopify, Fulfil and Excel. The skill on show is organizing messy operational data so that it can be reported on.",
       r: "A business at this stage doesn't need new software first. It needs its records structured and one place to read them. A sheet like this is a sensible starting point, and it makes a later move to a dedicated system easier."
     },
@@ -132,18 +138,24 @@ window.PROJECTS = [
   },
   {
     id: "trello",
+    stamp: "Sample board",
+    margin: "Every open card has a due date.",
+    images: [
+      { src: "assets/img/trello/01-onboarding-board.png", alt: "Trello board titled New Hire Onboarding: VP of Marketing, with Backlog, In Progress and Done columns", caption: "Onboarding board" }
+    ],
+    note: "Sample board for a fictional hire.",
     skills: ["Project management","Task assignment","Deadline monitoring","Workflow organization","Team coordination","Progress tracking","Operational planning"],
     embeds: [{ label: "Project file", src: "https://drive.google.com/file/d/1u5cd6_QceRcN4pJlQNPUGgRjt6wtHWtc/preview" }],
     type: "Portfolio project",
     cats: ["ops"],
     title: "Project Management & Workflow Coordination",
     kicker: "Project management · Trello",
-    hook: "A project workspace that shows who owns what, what is due and how far along the work is.",
+    hook: "A Trello board that shows what is waiting, what is moving and what is done, with a due date on every open card.",
     tools: ["Trello", "Task assignment", "Deadline tracking"],
     sbar: {
       s: "Projects stall when ownership is vague and deadlines live in someone's memory. A team needs to see the state of the work at a glance.",
-      b: "An independent project built in Trello. It organizes tasks by stage, assigns owners, tracks deadlines and shows progress. The project file is a PDF of the workspace.",
-      a: "It shows I can set up a board that a team will actually use: clear stages, one owner per task, and dates that can be checked. I've also worked with ClickUp, Asana, Monday.com and Notion.",
+      b: "An independent project built in Trello. The sample board plans the onboarding of a new VP of Marketing across Backlog, In Progress and Done, with colour labels and due dates on the open cards. The project file is a PDF of the workspace.",
+      a: "It shows I can set up a board that a team will actually use: clear stages, dates that can be checked, and a Done column that shows progress. I've also worked with ClickUp, Asana, Monday.com and Notion.",
       r: "I'd pick the tool the team already uses. The structure matters more than the product: stages, owners, due dates and a regular check-in."
     },
     links: [
@@ -152,6 +164,10 @@ window.PROJECTS = [
   },
   {
     id: "hr-leads",
+    images: [
+      { src: "assets/img/hr-leads/01-leads-crm.jpg", alt: "Notion database of HR software leads with company and industry columns", caption: "Leads database (cropped)" }
+    ],
+    note: "The preview is cropped. Open the Notion workspace to see the full list.",
     skills: ["B2B lead generation","Prospect research","Company research","CRM organization","Lead categorization","Business development support","Research documentation"],
     type: "Portfolio project",
     cats: ["biz"],
@@ -161,7 +177,7 @@ window.PROJECTS = [
     tools: ["Notion", "Prospect research", "Company research"],
     sbar: {
       s: "Outreach is only as good as the list behind it. Without researched, categorized leads, a salesperson spends their time looking for people to contact instead of talking to them.",
-      b: "An independent project in Notion. It collects companies and contacts in the HR software market, records research notes, and categorizes each lead so it can be prioritized.",
+      b: "An independent project in Notion. A database of leads with company, industry, employee count and decision maker, covering clinics, dealerships, gyms and fitness studios, and staffing and recruiting firms, so each lead can be categorized and prioritized.",
       a: "It shows B2B prospect and company research, careful record keeping, and the habit of checking details before something goes into a CRM.",
       r: "I'd agree on the ideal customer first, then build the list against that description and review it with the sales owner before any outreach starts."
     },
@@ -171,6 +187,9 @@ window.PROJECTS = [
   },
   {
     id: "outreach",
+    images: [
+      { src: "assets/img/outreach/01-outreach-sample.jpg", alt: "Writing sample: an initial outreach email inviting a podcast guest", caption: "Writing sample" }
+    ],
     skills: ["Personalized outreach","Professional email writing","Partnership communications","Business development","Relationship management","Brand communication"],
     embeds: [{ label: "Writing sample", src: "assets/docs/Paula-Florentino-Outreach-Writing-Sample.pdf" }],
     stamp: "Illustrative",
@@ -194,17 +213,20 @@ window.PROJECTS = [
   },
   {
     id: "newsletter",
+    images: [
+      { src: "assets/img/newsletter/01-weekly-update.jpg", alt: "The Weekly Update, a business and operations newsletter sample", caption: "The Weekly Update" }
+    ],
     skills: ["Newsletter writing","Copywriting","Content development","Editorial communication","Audience-focused messaging","Proofreading"],
     embeds: [{ label: "Writing sample", src: "https://drive.google.com/file/d/1NGMSJALaz7BQwCH3ximpea7S18QqyPcl/preview" }],
     type: "Writing sample",
     cats: ["content"],
     title: "Newsletter Writing",
     kicker: "Marketing & content · Editorial",
-    hook: "A newsletter written for a specific audience, organized so it can be read quickly.",
+    hook: "A weekly business and operations newsletter, organized so it can be read quickly.",
     tools: ["Newsletter writing", "Copywriting", "Proofreading"],
     sbar: {
       s: "A newsletter competes with every other email in the inbox. It needs a clear point, an order that makes sense and copy that is clean.",
-      b: "A writing sample in PDF form that shows how I organize content, choose what to include and write for a particular reader.",
+      b: "A writing sample in PDF form: The Weekly Update, a business and operations newsletter with sections such as This week at a glance and Tips corner. It shows how I organize content, choose what to include and write for a particular reader.",
       a: "It reflects my years as a copywriter at Way Better Studios, where I refined scripts and captions and checked content quality before it went to clients.",
       r: "I can draft, edit or proofread newsletters and keep a consistent voice across issues."
     },
@@ -215,7 +237,7 @@ window.PROJECTS = [
   {
     id: "pr-research",
     skills: ["Publicist research","Agency research","Contact discovery","Source verification","Research documentation","Contact database management","PR outreach preparation"],
-    stamp: "Not published",
+    stamp: "Sample on request",
     margin: "Every contact traced to a source.",
     type: "Research project",
     cats: ["biz"],
@@ -227,27 +249,12 @@ window.PROJECTS = [
       s: "PR outreach depends on reaching the right person. A contact list full of outdated or unverified details wastes time and damages credibility.",
       b: "A research project in Google Sheets: finding publicists and agencies in the UK and US market, recording where each detail came from, and organizing contacts so they are ready for outreach.",
       a: "It shows research discipline: finding contacts, checking them against a source, and documenting where the information came from.",
-      r: "I'd set the verification rules before starting and flag anything unconfirmed instead of passing it off as fact."
+      r: "I'd set the verification rules before starting and flag anything unconfirmed instead of passing it off as fact. Because the real list holds other people's contact details, I don't publish it. I can send a sanitized sample, or do a short paid trial task so you can judge the work first-hand."
     },
-    note: "The working spreadsheet is not published. Details on request.",
-    links: []
-  },
-  {
-    id: "canva",
-    type: "Creative portfolio",
-    cats: ["content"],
-    title: "Creative Work & Design Samples",
-    kicker: "Creative work · Canva",
-    hook: "My existing portfolio, made in Canva, with creative and professional samples.",
-    tools: ["Canva"],
-    sbar: {
-      s: "Not every task is operations. Teams also need documents, visuals and presentations that look put together.",
-      b: "This is my existing portfolio, designed in Canva. It stays online alongside this site.",
-      a: "It shows the visual and content side of my work. This site is now my main portfolio.",
-      r: "Open it if you'd like to see more creative samples."
-    },
+    note: "The working spreadsheet contains private contact details, so it is not published.",
     links: [
-      { label: "Open the Canva portfolio", url: "https://paulaflorentino.my.canva.site/", kind: "primary" }
+      { label: "Request a sample", url: "mailto:traehflorentino@gmail.com?subject=PR%20research%20sample%20request", kind: "primary" },
+      { label: "Offer a paid trial task", url: "mailto:traehflorentino@gmail.com?subject=Paid%20trial%20task" }
     ]
   }
 ];

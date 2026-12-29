@@ -46,7 +46,7 @@
           </div>
           <div class="field">
             <label for="d-area">Property location</label>
-            <select id="d-area" name="area"><option value="in">Inside the service area</option><option value="out">Outside the service area</option></select>
+            <select id="d-area" name="area"><option value="in">Inside service area</option><option value="out">Outside service area</option></select>
           </div>
           <div class="field">
             <label for="d-own">Property ownership</label>
@@ -70,11 +70,24 @@
           </div>
           <button class="btn btn--solid" type="submit">Submit inquiry</button>
         </form>
-        <div class="demo__out" aria-live="polite" aria-atomic="true">
+        <div id="demo-out" class="out" aria-live="polite" aria-atomic="true">
           <p class="stamp" aria-hidden="true">Simulated data</p>
-          <h2 id="demo-title" class="demo__title">Waiting for an inquiry</h2>
-          <ol id="demo-steps" class="steps"></ol>
+          <p class="out__label">Result</p>
+          <h2 id="demo-title" class="out__title">Waiting for an inquiry</h2>
+          <p id="demo-hint" class="out__hint">Fill in the form and press Submit inquiry. You will see where the lead goes, why, each check that ran, and what the record would show.</p>
+          <p id="demo-badge" class="badge" hidden></p>
           <p id="demo-result" class="result"></p>
+          <div id="demo-detail" hidden>
+            <h3 class="mini">Step by step</h3>
+            <ol id="demo-steps" class="steps"></ol>
+            <h3 class="mini">The record would show</h3>
+            <dl class="record">
+              <div><dt>Stage</dt><dd id="rec-stage"></dd></div>
+              <div><dt>New opportunity</dt><dd id="rec-new"></dd></div>
+              <div><dt>Reason</dt><dd id="rec-reason"></dd></div>
+              <div><dt>Note on contact</dt><dd id="rec-note"></dd></div>
+            </dl>
+          </div>
         </div>
       </div>
     </section>
